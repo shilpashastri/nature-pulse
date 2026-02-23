@@ -1,0 +1,134 @@
+@import "tailwindcss";
+@import "mapbox-gl/dist/mapbox-gl.css";
+
+:root {
+  --background: #0a0f0f;
+  --foreground: #e0f7f7;
+  --cyan-neon: #00f5ff;
+  --cyan-dim: #00b4cc;
+  --gray-dark: #111827;
+  --gray-panel: #0d1f1f;
+  --glass-bg: rgba(0, 20, 25, 0.75);
+  --glass-border: rgba(0, 245, 255, 0.15);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-cyan-neon: var(--cyan-neon);
+  --color-cyan-dim: var(--cyan-dim);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Mapbox popup overrides */
+.mapboxgl-popup-content {
+  background: rgba(5, 18, 20, 0.92) !important;
+  border: 1px solid rgba(0, 245, 255, 0.3) !important;
+  border-radius: 12px !important;
+  padding: 0 !important;
+  box-shadow: 0 0 24px rgba(0, 245, 255, 0.15), 0 8px 32px rgba(0, 0, 0, 0.6) !important;
+  backdrop-filter: blur(12px) !important;
+  min-width: 200px;
+}
+
+.mapboxgl-popup-tip {
+  border-top-color: rgba(0, 245, 255, 0.3) !important;
+}
+
+.mapboxgl-popup-close-button {
+  color: #00f5ff !important;
+  font-size: 18px !important;
+  padding: 6px 10px !important;
+  line-height: 1 !important;
+  background: transparent !important;
+}
+
+.mapboxgl-popup-close-button:hover {
+  background: rgba(0, 245, 255, 0.1) !important;
+  border-radius: 4px;
+}
+
+.mapboxgl-ctrl-group {
+  background: rgba(5, 18, 20, 0.9) !important;
+  border: 1px solid rgba(0, 245, 255, 0.2) !important;
+}
+
+.mapboxgl-ctrl-group button {
+  background: transparent !important;
+}
+
+.mapboxgl-ctrl-group button span {
+  filter: invert(1) sepia(1) saturate(5) hue-rotate(160deg);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 245, 255, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 245, 255, 0.6);
+}
+
+/* Neon glow pulse animation */
+@keyframes neon-pulse {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(0, 245, 255, 0.4), 0 0 20px rgba(0, 245, 255, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 16px rgba(0, 245, 255, 0.7), 0 0 40px rgba(0, 245, 255, 0.3);
+  }
+}
+
+@keyframes ping-cyan {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  75%, 100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+.neon-pulse {
+  animation: neon-pulse 2s ease-in-out infinite;
+}
+
+/* Marker styles */
+.sighting-marker {
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.sighting-marker:hover {
+  transform: scale(1.2);
+}
