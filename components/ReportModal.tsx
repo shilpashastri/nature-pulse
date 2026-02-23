@@ -16,10 +16,27 @@ interface ReportModalProps {
 
 type Step = "category" | "location" | "details" | "success";
 
-const CATEGORIES = Object.entries(CATEGORY_META) as [
-  Category,
-  (typeof CATEGORY_META)[Category]
-][];
+type CatEntry = [Category, (typeof CATEGORY_META)[Category]];
+
+const ALL_CATEGORIES = Object.entries(CATEGORY_META) as CatEntry[];
+
+const CATEGORY_GROUPS: { label: string; flag: string; entries: CatEntry[] }[] = [
+  {
+    label: "General",
+    flag: "🌍",
+    entries: ALL_CATEGORIES.filter(([, v]) => !v.region),
+  },
+  {
+    label: "United States",
+    flag: "🇺🇸",
+    entries: ALL_CATEGORIES.filter(([, v]) => v.region === "US"),
+  },
+  {
+    label: "India",
+    flag: "🇮🇳",
+    entries: ALL_CATEGORIES.filter(([, v]) => v.region === "India"),
+  },
+];
 
 export default function ReportModal({
   isOpen,
@@ -177,39 +194,49 @@ export default function ReportModal({
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: -20 }}
                   >
-                    <p className="text-[#4dd6e0] text-sm mb-4 opacity-80">
+                    <p className="text-[#4dd6e0] text-sm mb-3 opacity-80">
                       What did you spot?
                     </p>
-                    <div className="grid grid-cols-3 gap-3">
-                      {CATEGORIES.map(([key, cat]) => (
-                        <button
-                          key={key}
-                          onClick={() => {
-                            setSelectedCategory(key);
-                            setStep("location");
-                          }}
-                          className="flex flex-col items-center gap-2 p-3 rounded-xl transition-all duration-200 group"
-                          style={{
-                            background: "rgba(0,245,255,0.04)",
-                            border: `1px solid rgba(0,245,255,0.12)`,
-                          }}
-                          onMouseEnter={(e) => {
-                            (e.currentTarget as HTMLButtonElement).style.background = `${cat.color}15`;
-                            (e.currentTarget as HTMLButtonElement).style.borderColor = `${cat.color}50`;
-                          }}
-                          onMouseLeave={(e) => {
-                            (e.currentTarget as HTMLButtonElement).style.background = "rgba(0,245,255,0.04)";
-                            (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(0,245,255,0.12)";
-                          }}
-                        >
-                          <span className="text-2xl">{cat.emoji}</span>
-                          <span
-                            className="text-xs font-medium"
-                            style={{ color: cat.color }}
-                          >
-                            {cat.label}
-                          </span>
-                        </button>
+                    <div className="space-y-4 max-h-72 overflow-y-auto pr-1">
+                      {CATEGORY_GROUPS.map((group) => (
+                        <div key={group.label}>
+                          <p className="text-[10px] font-mono tracking-widest uppercase text-[#4dd6e0] opacity-50 mb-2 flex items-center gap-1.5">
+                            <span>{group.flag}</span>
+                            <span>{group.label}</span>
+                          </p>
+                          <div className="grid grid-cols-4 gap-2">
+                            {group.entries.map(([key, cat]) => (
+                              <button
+                                key={key}
+                                onClick={() => {
+                                  setSelectedCategory(key);
+                                  setStep("location");
+                                }}
+                                className="flex flex-col items-center gap-1.5 p-2.5 rounded-xl transition-all duration-200"
+                                style={{
+                                  background: "rgba(0,245,255,0.04)",
+                                  border: `1px solid rgba(0,245,255,0.12)`,
+                                }}
+                                onMouseEnter={(e) => {
+                                  (e.currentTarget as HTMLButtonElement).style.background = `${cat.color}15`;
+                                  (e.currentTarget as HTMLButtonElement).style.borderColor = `${cat.color}50`;
+                                }}
+                                onMouseLeave={(e) => {
+                                  (e.currentTarget as HTMLButtonElement).style.background = "rgba(0,245,255,0.04)";
+                                  (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(0,245,255,0.12)";
+                                }}
+                              >
+                                <span className="text-xl">{cat.emoji}</span>
+                                <span
+                                  className="text-[10px] font-medium text-center leading-tight"
+                                  style={{ color: cat.color }}
+                                >
+                                  {cat.label}
+                                </span>
+                              </button>
+                            ))}
+                          </div>
+                        </div>
                       ))}
                     </div>
                   </motion.div>

@@ -2,8 +2,9 @@ import { Category, GeofenceZone, Sighting } from "@/types";
 
 export const CATEGORY_META: Record<
   Category,
-  { emoji: string; label: string; color: string; viewMode: "wildlife" | "community" | "both" }
+  { emoji: string; label: string; color: string; viewMode: "wildlife" | "community" | "both"; region?: string }
 > = {
+  // ── Original ──────────────────────────────────────
   whale: {
     emoji: "🐳",
     label: "Whale",
@@ -33,6 +34,106 @@ export const CATEGORY_META: Record<
     label: "Aurora",
     color: "#e879f9",
     viewMode: "both",
+  },
+  // ── Common US sightings ───────────────────────────
+  deer: {
+    emoji: "🦌",
+    label: "Deer",
+    color: "#d97706",
+    viewMode: "wildlife",
+    region: "US",
+  },
+  bear: {
+    emoji: "🐻",
+    label: "Bear",
+    color: "#92400e",
+    viewMode: "wildlife",
+    region: "US",
+  },
+  eagle: {
+    emoji: "🦅",
+    label: "Eagle",
+    color: "#f59e0b",
+    viewMode: "wildlife",
+    region: "US",
+  },
+  fox: {
+    emoji: "🦊",
+    label: "Fox",
+    color: "#ea580c",
+    viewMode: "wildlife",
+    region: "US",
+  },
+  alligator: {
+    emoji: "🐊",
+    label: "Alligator",
+    color: "#4d7c0f",
+    viewMode: "wildlife",
+    region: "US",
+  },
+  bison: {
+    emoji: "🦬",
+    label: "Bison",
+    color: "#78350f",
+    viewMode: "wildlife",
+    region: "US",
+  },
+  coyote: {
+    emoji: "🐺",
+    label: "Coyote",
+    color: "#b45309",
+    viewMode: "wildlife",
+    region: "US",
+  },
+  // ── Common India sightings ────────────────────────
+  elephant: {
+    emoji: "🐘",
+    label: "Elephant",
+    color: "#6b7280",
+    viewMode: "wildlife",
+    region: "India",
+  },
+  tiger: {
+    emoji: "🐅",
+    label: "Tiger",
+    color: "#f97316",
+    viewMode: "wildlife",
+    region: "India",
+  },
+  monkey: {
+    emoji: "🐒",
+    label: "Monkey",
+    color: "#ca8a04",
+    viewMode: "wildlife",
+    region: "India",
+  },
+  peacock: {
+    emoji: "🦚",
+    label: "Peacock",
+    color: "#0d9488",
+    viewMode: "wildlife",
+    region: "India",
+  },
+  leopard: {
+    emoji: "🐆",
+    label: "Leopard",
+    color: "#c2830a",
+    viewMode: "wildlife",
+    region: "India",
+  },
+  rhino: {
+    emoji: "🦏",
+    label: "Rhino",
+    color: "#57534e",
+    viewMode: "wildlife",
+    region: "India",
+  },
+  cobra: {
+    emoji: "🐍",
+    label: "Cobra",
+    color: "#16a34a",
+    viewMode: "wildlife",
+    region: "India",
   },
 };
 

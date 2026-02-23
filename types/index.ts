@@ -1,9 +1,26 @@
 export type Category =
+  // Existing
   | "whale"
   | "owl"
   | "street_dog"
   | "bird"
-  | "aurora";
+  | "aurora"
+  // US common
+  | "deer"
+  | "bear"
+  | "eagle"
+  | "fox"
+  | "alligator"
+  | "bison"
+  | "coyote"
+  // India common
+  | "elephant"
+  | "tiger"
+  | "monkey"
+  | "peacock"
+  | "leopard"
+  | "rhino"
+  | "cobra";
 
 export type ViewMode = "wildlife" | "community";
 
